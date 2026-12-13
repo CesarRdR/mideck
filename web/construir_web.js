@@ -1,9 +1,10 @@
 // Fabrica la web estatica (docs/) a partir de web/plantilla.html.
-// Escribe docs/index.html (espanol), docs/en/index.html (ingles), docs/sitemap.xml y docs/compartir.jpg.
+// Escribe docs/index.html (espanol), docs/en/index.html (ingles), las guias (web/guias.js), docs/sitemap.xml y docs/compartir.jpg.
 // Asi Google ve todos los textos sin tener que ejecutar JavaScript.
 // Uso: node web/construir_web.js   (necesita Node y Playwright)
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
+const { construirGuias, listaPortada } = require("./construir_guias.js");
 
 const RAIZ = path.join(__dirname, "..");
 const DOCS = path.join(RAIZ, "docs");
@@ -27,7 +28,7 @@ const IDIOMAS = [{ lang: "es", ruta: "", archivo: "index.html" }, { lang: "en", 
   });
 
   for (const { lang, ruta, archivo } of IDIOMAS) {
-    await page.addInitScript(l => { window.__MIDECK_LANG = l; }, lang);
+    await page.addInitScript(([l, g]) => { window.__MIDECK_LANG = l; window.__MIDECK_GUIAS = g; }, [lang, listaPortada(lang)]);
     await page.goto(ORIGEN + ruta, { waitUntil: "networkidle" });
     const html = await page.evaluate(l => {
       document.documentElement.lang = l;
@@ -50,11 +51,15 @@ const IDIOMAS = [{ lang: "es", ruta: "", archivo: "index.html" }, { lang: "en", 
   }
   await navegador.close();
 
+  // paginas de guias (docs/guias/ y docs/en/guides/)
+  const guias = construirGuias();
+
   const hoy = new Date().toISOString().slice(0, 10);
   const alt = IDIOMAS.map(i => `    <xhtml:link rel="alternate" hreflang="${i.lang}" href="${WEB}${i.ruta}"/>`).join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${IDIOMAS.map(i => `  <url>\n    <loc>${WEB}${i.ruta}</loc>\n    <lastmod>${hoy}</lastmod>\n${alt}\n  </url>`).join("\n")}
+${guias.map(g => `  <url>\n    <loc>${g.url}</loc>\n    <lastmod>${g.fecha}</lastmod>\n    <xhtml:link rel="alternate" hreflang="es" href="${g.es}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${g.en}"/>\n  </url>`).join("\n")}
 </urlset>
 `;
   fs.writeFileSync(path.join(DOCS, "sitemap.xml"), sitemap);

@@ -87,7 +87,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><i><b></b><b></b><b></b><b></b></i>MiDeck</a>
-  <nav><a href="#funciones" data-t="nav1">Funciones</a><a href="#como" data-t="nav2">Cómo funciona</a><a href="#descargar" data-t="nav3">Descargar</a><a href="#apoyar" data-t="nav4">Apoyar</a></nav>
+  <nav><a href="#funciones" data-t="nav1">Funciones</a><a href="#como" data-t="nav2">Cómo funciona</a><a href="#descargar" data-t="nav3">Descargar</a><a href="#apoyar" data-t="nav4">Apoyar</a><a href="https://cesarrdr.github.io/mideck/guias/" id="navGuias" data-t="nav5">Guías</a></nav>
   <div class="lang"><a data-l="es" hreflang="es" href="./" class="on">ES</a><a data-l="en" hreflang="en" href="en/">EN</a></div>
 </div></header>
 
@@ -183,7 +183,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 @media(max-width:820px){.apoyo{grid-template-columns:1fr}}
 </style>
 <section class="band" id="apoyar" style="padding-top:0"><div class="wrap apoyo">
-  <div><h2 data-t="ah2">Si te gusta, échale una mano.</h2><p data-t="ap">MiDeck es gratis y lo hago en mis ratos libres. Si te ahorra tiempo, invítame a un café o compártelo con alguien que tenga una tablet en un cajón.</p><div class="kofi"><a class="btn pri" id="btnKofi" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2M12 3.5v2"></path></svg>Invítame a un café</a><a class="btn sec" id="btnCompartir" href="#" data-t="compartir">Compartir MiDeck</a></div></div>
+  <div><h2 data-t="ah2">Si te gusta, échale una mano.</h2><p data-t="ap">MiDeck es gratis y lo hago en mis ratos libres. Si te ahorra tiempo, invítame a un café o compártelo con alguien que tenga una tablet en un cajón.</p><div class="kofi"><a class="btn pri" id="btnKofi" href="https://ko-fi.com/cesarrdr" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2M12 3.5v2"></path></svg>Invítame a un café</a><a class="btn sec" id="btnCompartir" href="#" data-t="compartir">Compartir MiDeck</a></div></div>
   <div><h3 style="font-size:20px;margin-bottom:14px" data-t="eqh">Mi equipo recomendado</h3><div class="equipo" id="equipo"><a class="eq" aria-disabled="true"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20h12M12 20v-5M7 4h10l-2 11H9z"></path></svg></span><span><b>Soporte para tablet</b><small>Para tenerla de pie junto al monitor</small></span><span class="ir">—</span></a><a class="eq" aria-disabled="true"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6a4 4 0 0 1 4-4h8a4 4 0 0 0 4-4V3M8 20h-2M20 3h-2"></path></svg></span><span><b>Cable USB‑C largo</b><small>De datos y de 2 m, para llegar a la torre</small></span><span class="ir">—</span></a><a class="eq" aria-disabled="true"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></span><span><b>Tablet Android económica</b><small>Si no tienes ninguna, con 10" basta</small></span><span class="ir">—</span></a></div><div class="aviso-af" data-t="afi">Algunos enlaces son de afiliado: si compras, me llevo una pequeña comisión y a ti no te cuesta más.</div></div>
 </div></section>
 
@@ -198,6 +198,19 @@ details p{color:var(--sub);margin:10px 0 0;max-width:62ch}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </style>
+<style>
+.guias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.guia{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;transition:border-color .15s}
+.guia:hover{border-color:var(--ac)}
+.guia b{display:block;font-size:19px;line-height:1.25;margin-bottom:6px}.guia small{display:block;color:var(--sub);font-size:15px}
+.guia .ir{display:inline-block;margin-top:12px;font-weight:600;font-size:14.5px;color:var(--ac)}
+@media(max-width:700px){.guias{grid-template-columns:1fr}}
+</style>
+<section class="band" id="guias" style="padding-top:0"><div class="wrap">
+  <div class="cab"><h2 data-t="gh2">Guías paso a paso.</h2><p><span data-t="gp">Cómo sacarle partido a tu tablet y a MiDeck.</span> <a id="todasGuias" href="https://cesarrdr.github.io/mideck/guias/" data-t="gtodas">Ver todas las guías</a></p></div>
+  <div class="guias" id="listaGuias"><a class="guia" href="https://cesarrdr.github.io/mideck/guias/tablet-android-como-stream-deck/"><b>Usar tu tablet Android como Stream Deck</b><small>Guía paso a paso para convertir una tablet o móvil Android en un Stream Deck gratis para tu PC con Windows: botones, música, Discord y volumen por cable USB.</small><span class="ir">Leer guía ›</span></a><a class="guia" href="https://cesarrdr.github.io/mideck/guias/alternativa-gratis-stream-deck/"><b>Alternativas gratis a Stream Deck</b><small>Comparamos las alternativas gratis a Stream Deck para Windows: MiDeck, Macro Deck, Touch Portal y Deckboard. Cuál elegir según uses cable o Wi‑Fi.</small><span class="ir">Leer guía ›</span></a><a class="guia" href="https://cesarrdr.github.io/mideck/guias/que-hacer-con-una-tablet-vieja/"><b>Qué hacer con una tablet vieja</b><small>¿Tienes una tablet Android vieja en un cajón? Conviértela gratis en un panel para tu PC: música, Discord, volumen, agenda y reloj, conectada por USB.</small><span class="ir">Leer guía ›</span></a><a class="guia" href="https://cesarrdr.github.io/mideck/guias/activar-depuracion-usb-android/"><b>Activar la depuración USB en Android</b><small>Activa la depuración USB en tu tablet o móvil Android paso a paso: Samsung, Xiaomi, Lenovo, Huawei y otras marcas. Qué es, para qué sirve y si es seguro.</small><span class="ir">Leer guía ›</span></a></div>
+</div></section>
+
 <section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
   <h2 data-t="qh2">Preguntas frecuentes</h2><div id="preguntas"><details open=""><summary>¿De verdad es gratis?</summary><p>Sí, entero y sin anuncios. Si quieres apoyar el proyecto, puedes invitarme a un café, pero no hace falta.</p></details><details><summary>¿Es una alternativa a Stream Deck?</summary><p>Sí. MiDeck hace con la tablet que ya tienes lo que harías con un Stream Deck: atajos, música, Discord y volumen a un toque, sin comprar nada. Y además muestra agenda, tiempo y avisos.</p></details><details><summary>Windows dice «Windows protegió su PC». ¿Es peligroso?</summary><p>No. Windows avisa con cualquier programa nuevo que aún no conoce mucha gente. Pulsa «Más información» y luego «Ejecutar de todas formas». El código de MiDeck es público en GitHub para que cualquiera pueda revisarlo.</p></details><details><summary>¿Funciona con iPad o iPhone?</summary><p>Por ahora no: MiDeck usa la conexión USB de Android. Se puede usar por Wi‑Fi con cualquier navegador, pero está pensado para Android.</p></details><details><summary>¿Es seguro? ¿Qué datos envía?</summary><p>Ninguno. Todo pasa entre tu PC y tu tablet por el cable. MiDeck no tiene servidores ni cuentas.</p></details><details><summary>¿Por qué hay que activar la depuración USB?</summary><p>Es lo que permite que la tablet vea el PC a través del cable, sin Wi‑Fi y sin instalar nada en ella. Solo se activa una vez.</p></details><details><summary>¿Sirve un móvil viejo?</summary><p>Sí, cualquier Android con Chrome. En pantallas pequeñas se ve más apretado; lo ideal es una tablet.</p></details></div>
 </div></section>
@@ -209,7 +222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ======== ENLACES: rellenar cuando existan (si estan vacios, el boton sale como "Proximamente") ======== */
 const ENLACES = {
   descarga: "https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe",
-  kofi: "",              // p. ej. https://ko-fi.com/TU_USUARIO
+  kofi: "https://ko-fi.com/cesarrdr",
   soporte: "",           // enlace de afiliado: soporte para tablet
   cable: "",             // enlace de afiliado: cable USB-C largo
   tablet: "",            // enlace de afiliado: tablet Android economica
@@ -242,7 +255,7 @@ const T = {
 es: {
   titulo:"MiDeck: alternativa gratis a Stream Deck con tu tablet Android",
   desc:"Convierte tu tablet o móvil Android en el panel de control de tu PC con Windows: música, Discord, volumen por app, agenda y avisos. Gratis, por cable USB y sin instalar nada en la tablet.",
-  nav1:"Funciones", nav2:"Cómo funciona", nav3:"Descargar", nav4:"Apoyar",
+  nav1:"Funciones", nav2:"Cómo funciona", nav3:"Descargar", nav4:"Apoyar", nav5:"Guías",
   h1:"Tu tablet, convertida en el panel de tu PC.",
   lead:"Enchúfala por USB y controla la música, Discord, el volumen de cada app y mucho más sin salir del juego. Con hora, agenda y tiempo siempre a la vista.",
   descargar:"Descargar para Windows", pronto:"Descarga muy pronto", vercomo:"Ver cómo funciona",
@@ -271,6 +284,7 @@ es: {
   eqh:"Mi equipo recomendado",
   eq:[["stand","Soporte para tablet","Para tenerla de pie junto al monitor"],["cable","Cable USB‑C largo","De datos y de 2 m, para llegar a la torre"],["tablet","Tablet Android económica","Si no tienes ninguna, con 10\" basta"]],
   ver:"Ver precio", afi:"Algunos enlaces son de afiliado: si compras, me llevo una pequeña comisión y a ti no te cuesta más.",
+  gh2:"Guías paso a paso.", gp:"Cómo sacarle partido a tu tablet y a MiDeck.", gtodas:"Ver todas las guías", leer:"Leer guía",
   qh2:"Preguntas frecuentes",
   q:[["¿De verdad es gratis?","Sí, entero y sin anuncios. Si quieres apoyar el proyecto, puedes invitarme a un café, pero no hace falta."],
      ["¿Es una alternativa a Stream Deck?","Sí. MiDeck hace con la tablet que ya tienes lo que harías con un Stream Deck: atajos, música, Discord y volumen a un toque, sin comprar nada. Y además muestra agenda, tiempo y avisos."],
@@ -284,7 +298,7 @@ es: {
 en: {
   titulo:"MiDeck: free Stream Deck alternative using your Android tablet",
   desc:"Turn your Android tablet or phone into a control panel for your Windows PC: music, Discord, per-app volume, agenda and notifications. Free, over USB, nothing to install on the tablet.",
-  nav1:"Features", nav2:"How it works", nav3:"Download", nav4:"Support",
+  nav1:"Features", nav2:"How it works", nav3:"Download", nav4:"Support", nav5:"Guides",
   h1:"Turn your tablet into your PC's control panel.",
   lead:"Plug it in over USB and control music, Discord, per-app volume and more without leaving your game. With the time, your agenda and the weather always in view.",
   descargar:"Download for Windows", pronto:"Download coming soon", vercomo:"See how it works",
@@ -313,6 +327,7 @@ en: {
   eqh:"My recommended gear",
   eq:[["stand","Tablet stand","To keep it upright next to your monitor"],["cable","Long USB‑C cable","Data cable, 2 m, to reach your tower"],["tablet","Budget Android tablet","If you don't have one, 10\" is plenty"]],
   ver:"See price", afi:"Some links are affiliate links: if you buy, I get a small commission at no extra cost to you.",
+  gh2:"Step-by-step guides.", gp:"How to get the most out of your tablet and MiDeck.", gtodas:"See all guides", leer:"Read guide",
   qh2:"FAQ",
   q:[["Is it really free?","Yes, fully and with no ads. If you want to support the project you can buy me a coffee, but there's no need."],
      ["Is it a Stream Deck alternative?","Yes. MiDeck does with the tablet you already own what you'd buy a Stream Deck for: shortcuts, music, Discord and volume in one tap, without buying anything. Plus it shows your agenda, weather and notifications."],
@@ -353,6 +368,12 @@ function pintar() {
     const url = ENLACES[claves[k]];
     return `<a class="eq" ${url ? `href="${esc(url)}" target="_blank" rel="sponsored noopener"` : `aria-disabled="true"`}><span class="ic">${ic(i)}</span><span><b>${esc(h)}</b><small>${esc(p)}</small></span><span class="ir">${url ? esc(t.ver) + " ›" : "—"}</span></a>`;
   }).join("");
+  /* guias: solo se dibujan al fabricar la web (construir_web.js pasa la lista); en la web publicada ya vienen escritas */
+  const G = window.__MIDECK_GUIAS;
+  if (G) {
+    $("#listaGuias").innerHTML = G.guias.map(g => `<a class="guia" href="${esc(g.url)}"><b>${esc(g.titulo)}</b><small>${esc(g.desc)}</small><span class="ir">${esc(t.leer)} ›</span></a>`).join("");
+    $("#todasGuias").href = G.todas; $("#navGuias").href = G.todas;
+  }
   $("#preguntas").innerHTML = t.q.map(([q, a], k) => `<details${k === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 }
 function cabecera() {

@@ -88,7 +88,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><i><b></b><b></b><b></b><b></b></i>MiDeck</a>
-  <nav><a href="#funciones" data-t="nav1"></a><a href="#como" data-t="nav2"></a><a href="#descargar" data-t="nav3"></a><a href="#apoyar" data-t="nav4"></a></nav>
+  <nav><a href="#funciones" data-t="nav1"></a><a href="#como" data-t="nav2"></a><a href="#descargar" data-t="nav3"></a><a href="#apoyar" data-t="nav4"></a><a href="#guias" id="navGuias" data-t="nav5"></a></nav>
   <div class="lang"><a data-l="es" hreflang="es" href="./">ES</a><a data-l="en" hreflang="en" href="en/">EN</a></div>
 </div></header>
 
@@ -199,6 +199,19 @@ details p{color:var(--sub);margin:10px 0 0;max-width:62ch}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </style>
+<style>
+.guias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.guia{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;transition:border-color .15s}
+.guia:hover{border-color:var(--ac)}
+.guia b{display:block;font-size:19px;line-height:1.25;margin-bottom:6px}.guia small{display:block;color:var(--sub);font-size:15px}
+.guia .ir{display:inline-block;margin-top:12px;font-weight:600;font-size:14.5px;color:var(--ac)}
+@media(max-width:700px){.guias{grid-template-columns:1fr}}
+</style>
+<section class="band" id="guias" style="padding-top:0"><div class="wrap">
+  <div class="cab"><h2 data-t="gh2"></h2><p><span data-t="gp"></span> <a id="todasGuias" href="#" data-t="gtodas"></a></p></div>
+  <div class="guias" id="listaGuias"></div>
+</div></section>
+
 <section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
   <h2 data-t="qh2"></h2><div id="preguntas"></div>
 </div></section>
@@ -210,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ======== ENLACES: rellenar cuando existan (si estan vacios, el boton sale como "Proximamente") ======== */
 const ENLACES = {
   descarga: "https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe",
-  kofi: "",              // p. ej. https://ko-fi.com/TU_USUARIO
+  kofi: "https://ko-fi.com/cesarrdr",
   soporte: "",           // enlace de afiliado: soporte para tablet
   cable: "",             // enlace de afiliado: cable USB-C largo
   tablet: "",            // enlace de afiliado: tablet Android economica
@@ -243,7 +256,7 @@ const T = {
 es: {
   titulo:"MiDeck: alternativa gratis a Stream Deck con tu tablet Android",
   desc:"Convierte tu tablet o móvil Android en el panel de control de tu PC con Windows: música, Discord, volumen por app, agenda y avisos. Gratis, por cable USB y sin instalar nada en la tablet.",
-  nav1:"Funciones", nav2:"Cómo funciona", nav3:"Descargar", nav4:"Apoyar",
+  nav1:"Funciones", nav2:"Cómo funciona", nav3:"Descargar", nav4:"Apoyar", nav5:"Guías",
   h1:"Tu tablet, convertida en el panel de tu PC.",
   lead:"Enchúfala por USB y controla la música, Discord, el volumen de cada app y mucho más sin salir del juego. Con hora, agenda y tiempo siempre a la vista.",
   descargar:"Descargar para Windows", pronto:"Descarga muy pronto", vercomo:"Ver cómo funciona",
@@ -272,6 +285,7 @@ es: {
   eqh:"Mi equipo recomendado",
   eq:[["stand","Soporte para tablet","Para tenerla de pie junto al monitor"],["cable","Cable USB‑C largo","De datos y de 2 m, para llegar a la torre"],["tablet","Tablet Android económica","Si no tienes ninguna, con 10\" basta"]],
   ver:"Ver precio", afi:"Algunos enlaces son de afiliado: si compras, me llevo una pequeña comisión y a ti no te cuesta más.",
+  gh2:"Guías paso a paso.", gp:"Cómo sacarle partido a tu tablet y a MiDeck.", gtodas:"Ver todas las guías", leer:"Leer guía",
   qh2:"Preguntas frecuentes",
   q:[["¿De verdad es gratis?","Sí, entero y sin anuncios. Si quieres apoyar el proyecto, puedes invitarme a un café, pero no hace falta."],
      ["¿Es una alternativa a Stream Deck?","Sí. MiDeck hace con la tablet que ya tienes lo que harías con un Stream Deck: atajos, música, Discord y volumen a un toque, sin comprar nada. Y además muestra agenda, tiempo y avisos."],
@@ -285,7 +299,7 @@ es: {
 en: {
   titulo:"MiDeck: free Stream Deck alternative using your Android tablet",
   desc:"Turn your Android tablet or phone into a control panel for your Windows PC: music, Discord, per-app volume, agenda and notifications. Free, over USB, nothing to install on the tablet.",
-  nav1:"Features", nav2:"How it works", nav3:"Download", nav4:"Support",
+  nav1:"Features", nav2:"How it works", nav3:"Download", nav4:"Support", nav5:"Guides",
   h1:"Turn your tablet into your PC's control panel.",
   lead:"Plug it in over USB and control music, Discord, per-app volume and more without leaving your game. With the time, your agenda and the weather always in view.",
   descargar:"Download for Windows", pronto:"Download coming soon", vercomo:"See how it works",
@@ -314,6 +328,7 @@ en: {
   eqh:"My recommended gear",
   eq:[["stand","Tablet stand","To keep it upright next to your monitor"],["cable","Long USB‑C cable","Data cable, 2 m, to reach your tower"],["tablet","Budget Android tablet","If you don't have one, 10\" is plenty"]],
   ver:"See price", afi:"Some links are affiliate links: if you buy, I get a small commission at no extra cost to you.",
+  gh2:"Step-by-step guides.", gp:"How to get the most out of your tablet and MiDeck.", gtodas:"See all guides", leer:"Read guide",
   qh2:"FAQ",
   q:[["Is it really free?","Yes, fully and with no ads. If you want to support the project you can buy me a coffee, but there's no need."],
      ["Is it a Stream Deck alternative?","Yes. MiDeck does with the tablet you already own what you'd buy a Stream Deck for: shortcuts, music, Discord and volume in one tap, without buying anything. Plus it shows your agenda, weather and notifications."],
@@ -354,6 +369,12 @@ function pintar() {
     const url = ENLACES[claves[k]];
     return `<a class="eq" ${url ? `href="${esc(url)}" target="_blank" rel="sponsored noopener"` : `aria-disabled="true"`}><span class="ic">${ic(i)}</span><span><b>${esc(h)}</b><small>${esc(p)}</small></span><span class="ir">${url ? esc(t.ver) + " ›" : "—"}</span></a>`;
   }).join("");
+  /* guias: solo se dibujan al fabricar la web (construir_web.js pasa la lista); en la web publicada ya vienen escritas */
+  const G = window.__MIDECK_GUIAS;
+  if (G) {
+    $("#listaGuias").innerHTML = G.guias.map(g => `<a class="guia" href="${esc(g.url)}"><b>${esc(g.titulo)}</b><small>${esc(g.desc)}</small><span class="ir">${esc(t.leer)} ›</span></a>`).join("");
+    $("#todasGuias").href = G.todas; $("#navGuias").href = G.todas;
+  }
   $("#preguntas").innerHTML = t.q.map(([q, a], k) => `<details${k === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 }
 function cabecera() {
