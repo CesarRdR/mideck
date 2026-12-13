@@ -1,0 +1,17 @@
+config.json
+mideck.log
+mideck.old.log
+mideck_fallos.log
+.instalado
+.primeros_pasos
+iconos/
+para_tablet/
+platform-tools/
+adb.exe
+*.dll
+__pycache__/
+build/
+dist/
+Output/
+*.spec
+CLAUDE.md

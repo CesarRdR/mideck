@@ -1,0 +1,67 @@
+# Fabrica MiDeck-Setup.exe en un Windows de GitHub.
+#  - Al publicar una etiqueta tipo v2.2 (git tag v2.2 && git push --tags), crea una "Release" con el instalador.
+#  - Tambien se puede lanzar a mano desde la pestaña Actions ("Run workflow"): deja el .exe como artefacto.
+name: Construir instalador
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Empaquetar MiDeck.exe
+        run: >
+          pyinstaller --noconfirm --clean --windowed --name MiDeck --icon icono.ico
+          --add-data "panel.html;." --add-data "bienvenida.html;." --add-data "config_inicial.json;."
+          --collect-all winrt --collect-all pycaw --collect-submodules comtypes
+          --hidden-import psutil
+          servidor.py
+
+      - name: Comprobar que arranca
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\MiDeck\MiDeck.exe" -ArgumentList "--hijo" -PassThru
+          Start-Sleep -Seconds 12
+          $r = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/salud
+          if ($r.Content -ne "ok") { throw "MiDeck no responde" }
+          (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/ | Select-Object -ExpandProperty StatusCode)
+          Stop-Process -Id $p.Id -Force
+          Get-Content "$env:APPDATA\MiDeck\mideck.log"
+
+      - name: Crear el instalador
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          if ($v -notmatch '^\d') { $v = "0.0.0-dev" }
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DVersion=$v" instalador.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup ha fallado" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiDeck-Setup
+          path: Output/MiDeck-Setup.exe
+
+      - name: Publicar versión
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Output/MiDeck-Setup.exe
+          generate_release_notes: true

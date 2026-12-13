@@ -1,0 +1,176 @@
+{
+  "puerto": 8765,
+  "permitir_wifi": false,
+  "adb": "",
+  "tablet": {
+    "abrir_panel_al_conectar": true,
+    "pantalla_siempre_encendida": true,
+    "spotify_en_tablet": true,
+    "brillo_reposo": 12
+  },
+  "panel": {
+    "columnas": 3,
+    "filas": 5,
+    "reposo_minutos": 5
+  },
+  "tiempo": {
+    "ciudad": ""
+  },
+  "calendario": {
+    "ical": [],
+    "dias": 7
+  },
+  "avisos": {
+    "apps": [
+      "whatsapp",
+      "discord"
+    ],
+    "mostrar_texto": true
+  },
+  "compartir": {
+    "carpeta": ""
+  },
+  "reproductor": {
+    "app_preferida": "spotify"
+  },
+  "discord": {
+    "silenciar": "ctrl+shift+alt+f9",
+    "ensordecer": "ctrl+shift+alt+f10"
+  },
+  "mezclador": {
+    "ocultar": [
+      "explorer.exe",
+      "shellexperiencehost.exe",
+      "nvcontainer.exe"
+    ],
+    "nombres": {},
+    "orden": [
+      "spotify.exe",
+      "discord.exe"
+    ]
+  },
+  "salidas": {
+    "ocultar": [
+      "Hands-Free"
+    ],
+    "nombres": {}
+  },
+  "botones": [
+    {
+      "id": "dc_micro",
+      "texto": "Micro",
+      "subtexto": "Discord",
+      "icono": "mic",
+      "accion": {
+        "tipo": "discord_silenciar"
+      }
+    },
+    {
+      "id": "dc_auris",
+      "texto": "Auriculares",
+      "subtexto": "Discord",
+      "icono": "headphones",
+      "accion": {
+        "tipo": "discord_ensordecer"
+      }
+    },
+    {
+      "id": "micro_pc",
+      "texto": "Micro del PC",
+      "subtexto": "Todas las apps",
+      "icono": "mic",
+      "accion": {
+        "tipo": "micro_sistema"
+      }
+    },
+    {
+      "id": "whatsapp",
+      "texto": "WhatsApp",
+      "icono": "chat",
+      "imagen": "WhatsApp",
+      "accion": {
+        "tipo": "abrir",
+        "destino": "whatsapp://"
+      }
+    },
+    {
+      "id": "spotify",
+      "texto": "Spotify",
+      "subtexto": "PC + tablet",
+      "icono": "music",
+      "imagen": "Spotify",
+      "accion": {
+        "tipo": "spotify"
+      }
+    },
+    {
+      "id": "discord",
+      "texto": "Discord",
+      "icono": "users",
+      "imagen": "Discord",
+      "accion": {
+        "tipo": "abrir",
+        "destino": "discord://"
+      }
+    },
+    {
+      "id": "youtube",
+      "texto": "YouTube",
+      "subtexto": "Tablet o PC",
+      "icono": "video",
+      "accion": {
+        "tipo": "youtube"
+      }
+    },
+    {
+      "id": "claude",
+      "texto": "Claude",
+      "subtexto": "En la tablet",
+      "icono": "sparkle",
+      "imagen": "Claude",
+      "accion": {
+        "tipo": "tablet",
+        "paquete": "com.anthropic.claude"
+      }
+    },
+    {
+      "id": "captura",
+      "texto": "Captura",
+      "subtexto": "Recortar pantalla",
+      "icono": "screenshot",
+      "accion": {
+        "tipo": "teclas",
+        "teclas": "win+shift+s"
+      }
+    },
+    {
+      "id": "clip",
+      "texto": "Guardar clip",
+      "subtexto": "Últimos 30 s",
+      "icono": "record",
+      "accion": {
+        "tipo": "teclas",
+        "teclas": "win+alt+g"
+      }
+    },
+    {
+      "id": "tareas",
+      "texto": "Tareas",
+      "subtexto": "Administrador",
+      "icono": "activity",
+      "accion": {
+        "tipo": "teclas",
+        "teclas": "ctrl+shift+esc"
+      }
+    },
+    {
+      "id": "apagar",
+      "texto": "Apagar",
+      "subtexto": "Temporizador",
+      "icono": "power",
+      "accion": {
+        "tipo": "apagado"
+      }
+    }
+  ]
+}

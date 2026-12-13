@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiDeck — primeros pasos</title>
+<link rel="icon" href="/icono.png?s=192">
+<style>
+:root{--bg:#0b0c0e;--card:#131417;--card2:#1b1d21;--linea:#25282d;--txt:#ececef;--sub:#9a9ea7;--tenue:#5c616b;--verde:#3dd68c;--ambar:#f5b841;--rojo:#e5484d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) 20px 64px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:20px}
+.logo i{display:grid;grid-template-columns:repeat(2,9px);gap:3px}.logo i b{width:9px;height:9px;border-radius:2.5px;background:var(--txt)}.logo i b:last-child{background:var(--verde)}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:28px 0 10px}
+.lead{color:var(--sub);margin:0 0 30px;max-width:60ch}
+.paso{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:20px 22px;margin-bottom:12px}
+.est{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card2);color:var(--sub);border:1px solid var(--linea)}
+.est svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.paso.ok .est{background:rgba(61,214,140,.14);border-color:rgba(61,214,140,.45);color:var(--verde)}
+.paso.espera .est{color:var(--ambar);border-color:rgba(245,184,65,.45)}
+.paso.espera .est::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.paso h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.paso .ahora{font-weight:600;margin:2px 0 8px}
+.paso.ok .ahora{color:var(--verde)}.paso.espera .ahora{color:var(--ambar)}.paso.mal .ahora{color:var(--rojo)}
+.paso ol,.paso ul{margin:6px 0 0;padding-left:20px;color:var(--sub)}.paso li{margin:4px 0}
+.paso b{color:var(--txt);font-weight:600}
+kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--card2);border:1px solid var(--linea);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--txt)}
+.op{margin-top:34px}.op h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--sub);margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--linea);border-radius:10px;padding:11px 13px;outline:none}
+input:focus,textarea:focus{border-color:var(--verde)}
+textarea{min-height:80px;font:14px ui-monospace,Consolas,monospace;resize:vertical}
+.fila{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--txt);color:var(--bg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.guardado{color:var(--verde);font-size:14px;opacity:0;transition:opacity .3s}.guardado.ver{opacity:1}
+.nota{color:var(--tenue);font-size:13.5px;margin-top:40px}
+details{margin-top:8px;color:var(--sub)}summary{cursor:pointer;color:var(--txt);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><i><b></b><b></b><b></b><b></b></i>MiDeck</div>
+  <h1>Vamos a conectar tu tablet</h1>
+  <p class="lead">Esta página se actualiza sola: cada paso se marca en verde en cuanto está listo. Solo hay que hacerlo una vez.</p>
+
+  <div class="paso ok" id="p1"><div class="est"></div><div>
+    <h2>MiDeck está funcionando en el PC</h2>
+    <div class="ahora">Listo</div>
+    <div style="color:var(--sub)">Se queda en segundo plano, sin ventanas. Para volver a esta página, abre <b>MiDeck</b> desde el menú Inicio.</div>
+  </div></div>
+
+  <div class="paso espera" id="p2"><div class="est"></div><div>
+    <h2>Herramienta USB de Android</h2>
+    <div class="ahora" id="t2">Comprobando…</div>
+    <div style="color:var(--sub)">MiDeck descarga la primera vez la herramienta oficial de Google (adb) para hablar con la tablet por el cable. Tarda unos segundos.</div>
+  </div></div>
+
+  <div class="paso espera" id="p3"><div class="est"></div><div>
+    <h2>Activa la depuración USB en la tablet</h2>
+    <div class="ahora" id="t3">Esperando a la tablet…</div>
+    <ol>
+      <li>En la tablet, abre <b>Ajustes › Acerca de la tablet</b> (en Samsung: <b>› Información de software</b>).</li>
+      <li>Toca <b>7 veces</b> «Número de compilación» (en Xiaomi: «Versión de HyperOS/MIUI») hasta que diga que eres desarrollador.</li>
+      <li>Vuelve a Ajustes, entra en <b>Opciones de desarrollador</b> y activa <b>Depuración USB</b>.</li>
+      <li>Conecta la tablet al PC con un cable USB de datos y acepta <b>«¿Permitir depuración USB?»</b> marcando <b>Permitir siempre</b>.</li>
+    </ol>
+    <details><summary>¿No aparece la tablet?</summary><ul>
+      <li>Prueba otro cable: muchos solo sirven para cargar.</li>
+      <li>Usa un puerto USB de la parte trasera del PC.</li>
+      <li>En la notificación USB de la tablet, elige «Transferencia de archivos».</li>
+      <li>En Opciones de desarrollador, toca «Revocar autorizaciones de depuración USB», desconecta y vuelve a conectar.</li>
+    </ul></details>
+  </div></div>
+
+  <div class="paso espera" id="p4"><div class="est"></div><div>
+    <h2>El panel en la tablet</h2>
+    <div class="ahora" id="t4">Se abrirá solo en cuanto la tablet esté conectada</div>
+    <ul>
+      <li>Para verlo a pantalla completa: en Chrome, menú <b>⋮ › Añadir a pantalla de inicio › Instalar</b>. A partir de ahí se abre como una app.</li>
+      <li>Consejo: como la tablet va a estar siempre enchufada, activa en sus ajustes la protección de batería (carga máxima al 85 %).</li>
+    </ul>
+  </div></div>
+
+  <div class="op">
+    <h3>Opcional</h3>
+    <div class="paso" id="p5" style="grid-template-columns:1fr"><div>
+      <h2>Tu ciudad y tu calendario</h2>
+      <label for="ciudad">Ciudad (para el tiempo)</label>
+      <input id="ciudad" placeholder="Por ejemplo: Madrid" autocomplete="off">
+      <label for="ical">Google Calendar: dirección secreta en formato iCal</label>
+      <textarea id="ical" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" spellcheck="false"></textarea>
+      <details><summary>¿Dónde está esa dirección?</summary><ol>
+        <li>Abre <a href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener" style="color:var(--verde)">la configuración de Google Calendar</a>.</li>
+        <li>A la izquierda, en «Configuración de mis calendarios», pulsa tu calendario.</li>
+        <li>Baja hasta «Integrar el calendario» y copia la <b>Dirección secreta en formato iCal</b>. Es privada: no la compartas.</li>
+      </ol></details>
+      <div class="fila"><button id="guardar">Guardar</button><span class="guardado" id="ok">Guardado</span></div>
+    </div></div>
+
+    <div class="paso" style="grid-template-columns:1fr"><div>
+      <h2>Botones de Discord</h2>
+      <div style="color:var(--sub)">Para que los botones de micro y auriculares funcionen, crea dos atajos en Discord: <b>Ajustes de usuario › Combinaciones de teclas › Añadir</b>.</div>
+      <ul>
+        <li>«Activar/desactivar silencio»: pulsa <span id="k1"></span></li>
+        <li>«Activar/desactivar ensordecimiento»: pulsa <span id="k2"></span></li>
+      </ul>
+      <div style="color:var(--sub);margin-top:6px">Truco: al grabar el atajo en Discord, toca el botón en la tablet y Discord lo apunta solo.</div>
+    </div></div>
+  </div>
+
+  <p class="nota" id="ver"></p>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', MAL = '<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>';
+const kbd = t => t.split("+").map(k => `<kbd>${k.replace(/^./, c => c.toUpperCase())}</kbd>`).join(" + ");
+function marcar(id, clase, texto) {
+  const p = $(id); p.classList.remove("ok", "espera", "mal"); p.classList.add(clase);
+  p.querySelector(".est").innerHTML = clase === "ok" ? OK : clase === "mal" ? MAL : "";
+  if (texto != null) p.querySelector(".ahora").textContent = texto;
+}
+let primera = true;
+async function revisar() {
+  try {
+    const e = await (await fetch("/estado", { cache: "no-store" })).json();
+    marcar("#p1", "ok", "Listo");
+    marcar("#p2", e.adb === "ok" ? "ok" : e.adb === "error" ? "mal" : "espera",
+      { ok: "Lista", descargando: "Descargando…", error: "No se ha podido descargar. ¿Hay conexión a internet? Lo reintenta cada minuto.", buscando: "Comprobando…" }[e.adb] || "Comprobando…");
+    const est = Object.values(e.tablets || {});
+    if (est.includes("device")) marcar("#p3", "ok", "Tablet conectada");
+    else if (est.includes("unauthorized")) marcar("#p3", "espera", "Acepta el aviso «¿Permitir depuración USB?» en la pantalla de la tablet");
+    else if (est.length) marcar("#p3", "espera", `La tablet está en estado «${est[0]}». Desconecta y vuelve a conectar el cable.`);
+    else marcar("#p3", "espera", "Todavía no veo ninguna tablet por USB");
+    if (e.paneles > 0 && est.includes("device")) marcar("#p4", "ok", "El panel está abierto en la tablet");
+    else if (est.includes("device")) marcar("#p4", "espera", "Abriendo el panel en la tablet…");
+    $("#k1").innerHTML = kbd(e.discord?.silenciar || ""); $("#k2").innerHTML = kbd(e.discord?.ensordecer || "");
+    $("#ver").textContent = `MiDeck ${e.version}${e.demo ? " (demo)" : ""}`;
+    if (primera) { primera = false; $("#ciudad").value = e.ciudad || ""; }
+  } catch (_) { marcar("#p1", "mal", "MiDeck no responde. Ábrelo desde el menú Inicio."); }
+}
+$("#guardar").addEventListener("click", async () => {
+  const datos = { ciudad: $("#ciudad").value.trim() };
+  const ical = $("#ical").value.split(/\s+/).filter(Boolean);
+  if (ical.length) datos.ical = ical;
+  try {
+    await fetch("/ajustes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
+    $("#ok").classList.add("ver"); setTimeout(() => $("#ok").classList.remove("ver"), 2500);
+  } catch (_) {}
+});
+revisar(); setInterval(revisar, 2000);
+}
+</script>
+</body>
+</html>
