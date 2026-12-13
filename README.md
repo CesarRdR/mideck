@@ -23,7 +23,9 @@ de primeros pasos que se marca sola en verde según vas conectando la tablet.
 | `config_inicial.json` | Configuración con la que arranca una instalación nueva. |
 | `instalador.iss` | Instalador de Windows (Inno Setup). |
 | `.github/workflows/construir.yml` | Fabrica el instalador en GitHub. |
-| `docs/` | La web del proyecto (GitHub Pages). |
+| `web/plantilla.html` | La web: textos en español e inglés, enlaces (Ko-fi, Amazon, contador de visitas). Se edita aquí. |
+| `web/construir_web.js` | Fabrica `docs/` a partir de la plantilla: una página por idioma con los textos ya escritos (para Google), `sitemap.xml` y la imagen para compartir. |
+| `docs/` | La web publicada (GitHub Pages). No editar a mano: se genera con `node web/construir_web.js`. |
 
 ### Probar en desarrollo
 
@@ -34,7 +36,7 @@ iniciar.bat                    # Windows: instala dependencias y arranca
 
 ### Publicar una versión nueva
 
-1. Cambia `VERSION` en `servidor.py`.
+1. Cambia `VERSION` en `servidor.py` y en `web/plantilla.html`, y vuelve a fabricar la web (`node web/construir_web.js`).
 2. Crea una etiqueta y súbela: `git tag v2.2 && git push --tags`
 3. GitHub Actions fabrica `MiDeck-Setup.exe` y lo publica en Releases.
 
