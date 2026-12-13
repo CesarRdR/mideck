@@ -43,6 +43,10 @@ iniciar.bat                    # Windows: instala dependencias y arranca
 El enlace de descarga fijo para la web es:
 `https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe`
 
+## Licencia
+
+MiDeck es software libre con licencia [MIT](LICENSE): puedes usarlo, copiarlo y modificarlo gratis, manteniendo el aviso de autoría.
+
 ## Marcas
 
 Spotify, Discord, WhatsApp, YouTube y Google Calendar son marcas de sus dueños. MiDeck no está afiliado a ellos.
