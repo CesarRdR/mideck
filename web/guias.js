@@ -6,6 +6,7 @@ module.exports = [
 {
   id: "tablet-stream-deck",
   fecha: "2026-12-13",
+  compras: ["cable", "soporte", "tablet"],   // productos de Amazon que salen en la guia (ver AMAZON en construir_guias.js)
   es: {
     slug: "tablet-android-como-stream-deck",
     titulo: "Cómo usar tu tablet Android como Stream Deck gratis (por USB)",
@@ -122,6 +123,7 @@ module.exports = [
 {
   id: "alternativa-stream-deck",
   fecha: "2026-12-13",
+  compras: ["tablet", "soporte"],   // productos de Amazon que salen en la guia (ver AMAZON en construir_guias.js)
   es: {
     slug: "alternativa-gratis-stream-deck",
     titulo: "Alternativas gratis a Stream Deck: comparativa para usar con tablet o móvil",
@@ -204,6 +206,7 @@ module.exports = [
 {
   id: "tablet-vieja",
   fecha: "2026-12-13",
+  compras: ["soporte", "cable"],   // productos de Amazon que salen en la guia (ver AMAZON en construir_guias.js)
   es: {
     slug: "que-hacer-con-una-tablet-vieja",
     titulo: "Qué hacer con una tablet vieja: conviértela en el panel de control de tu PC",
@@ -306,6 +309,7 @@ module.exports = [
 {
   id: "depuracion-usb",
   fecha: "2026-12-13",
+  compras: ["cable"],   // productos de Amazon que salen en la guia (ver AMAZON en construir_guias.js)
   es: {
     slug: "activar-depuracion-usb-android",
     titulo: "Cómo activar la depuración USB en Android (Samsung, Xiaomi, Lenovo y más)",
