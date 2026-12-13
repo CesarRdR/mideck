@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guías de MiDeck: tu tablet Android como panel de control del PC</title>
+<meta name="description" content="Guías para convertir tu tablet o móvil Android en el panel de control de tu PC: Stream Deck gratis, depuración USB, ideas para tablets viejas y más.">
+<link rel="canonical" href="https://cesarrdr.github.io/mideck/guias/">
+<link rel="alternate" hreflang="es" href="https://cesarrdr.github.io/mideck/guias/">
+<link rel="alternate" hreflang="en" href="https://cesarrdr.github.io/mideck/en/guides/">
+<link rel="alternate" hreflang="x-default" href="https://cesarrdr.github.io/mideck/en/guides/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MiDeck">
+<meta property="og:title" content="Guías de MiDeck: tu tablet Android como panel de control del PC">
+<meta property="og:description" content="Guías para convertir tu tablet o móvil Android en el panel de control de tu PC: Stream Deck gratis, depuración USB, ideas para tablets viejas y más.">
+<meta property="og:url" content="https://cesarrdr.github.io/mideck/guias/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://cesarrdr.github.io/mideck/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='10' height='10' rx='3' fill='%23ececef'/%3E%3Crect x='13' y='1' width='10' height='10' rx='3' fill='%23ececef'/%3E%3Crect x='1' y='13' width='10' height='10' rx='3' fill='%23ececef'/%3E%3Crect x='13' y='13' width='10' height='10' rx='3' fill='%232fbf7a'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Guías de MiDeck: tu tablet Android como panel de control del PC","description":"Guías para convertir tu tablet o móvil Android en el panel de control de tu PC: Stream Deck gratis, depuración USB, ideas para tablets viejas y más.","url":"https://cesarrdr.github.io/mideck/guias/","inLanguage":"es"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#0e0f12);--card:light-dark(#ffffff,#16181c);--ink:light-dark(#16171b,#ececef);
+--sub:light-dark(#5d616b,#9a9ea7);--line:light-dark(#e2e0da,#26292e);--ac:#2fbf7a;--ac-ink:#06281a;--dark:#0b0c0e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:var(--dark);color:#ececef;padding:16px max(5vw,18px)}
+.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:1.2rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo i{display:grid;grid-template-columns:repeat(2,9px);gap:3px}.logo i b{width:9px;height:9px;border-radius:2.5px;background:#ececef}.logo i b:last-child{background:var(--ac)}
+.top nav{margin-left:auto;display:flex;gap:1rem;align-items:center;font-size:15px}.top nav a{text-decoration:none;opacity:.8}.top nav a:hover{opacity:1}
+.lang{border:1px solid #3a3d44;border-radius:999px;padding:5px 11px;font-weight:600;font-size:13px}
+.hero{background:var(--dark);color:#ececef;padding:clamp(28px,5vw,60px) max(5vw,18px) clamp(36px,5vw,64px)}
+.hero .in,.main .in{max-width:760px;margin:0 auto}
+.migas{font-size:14px;color:#9a9ea7;margin-bottom:14px}.migas a{text-decoration:none}.migas a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:800;margin:0}
+.hero p{color:#a7abb4;font-size:clamp(17px,1.6vw,19px);margin:18px 0 0}
+.fecha{font-size:14px;color:#7d828b;margin-top:16px}
+.main{padding:clamp(24px,4vw,48px) max(5vw,18px) 40px}
+.main h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin:44px 0 12px}
+.main h3{font-size:20px;margin:28px 0 8px}
+.main p,.main li{color:var(--ink)}
+.main ul,.main ol{padding-left:1.3em}.main li{margin:6px 0}
+.main li::marker{color:var(--ac);font-weight:700}
+.main a{color:light-dark(#16804f,#5ad59a);text-underline-offset:3px}
+.tabla{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:color-mix(in srgb,var(--ac) 10%,transparent)}tr:last-child td{border-bottom:0}
+.cta{margin:46px 0 10px;background:var(--dark);color:#ececef;border-radius:22px;padding:clamp(24px,4vw,38px)}
+.cta h2{margin:0 0 8px;color:#fff}.cta p{color:#a7abb4;margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:0 1.3rem;border-radius:12px;font:600 16px Figtree,sans-serif;text-decoration:none!important}
+.btn.pri{background:var(--ac);color:var(--ac-ink)!important}.btn.sec{border:1px solid #6b6f78;color:#ececef!important}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer}
+details p{color:var(--sub);margin:8px 0 0}
+.main .lista{display:grid;gap:12px;margin-top:18px;padding:0;list-style:none}
+.lista li{margin:0}
+.lista a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.lista a:hover{border-color:var(--ac)}
+.lista b{display:block;font-size:18px;line-height:1.3}.lista small{display:block;color:var(--sub);font-size:15px;margin-top:4px}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding:26px max(5vw,18px) 36px}
+footer .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="https://cesarrdr.github.io/mideck/"><i><b></b><b></b><b></b><b></b></i>MiDeck</a>
+  <nav><a href="https://cesarrdr.github.io/mideck/guias/">Guías</a><a href="https://cesarrdr.github.io/mideck/#descargar">Descargar</a><a class="lang" hreflang="en" href="https://cesarrdr.github.io/mideck/en/guides/">EN</a></nav>
+</div></header>
+<section class="hero"><div class="in">
+  <div class="migas"><a href="https://cesarrdr.github.io/mideck/">MiDeck</a> › Guías</div>
+  <h1>Guías</h1>
+  <p>Todo lo que necesitas para convertir una tablet o un móvil Android en el panel de control de tu PC, explicado paso a paso.</p>
+  
+</div></section>
+<main class="main"><div class="in">
+<ul class="lista"><li><a href="https://cesarrdr.github.io/mideck/guias/tablet-android-como-stream-deck/"><b>Cómo usar tu tablet Android como Stream Deck gratis (por USB)</b><small>Guía paso a paso para convertir una tablet o móvil Android en un Stream Deck gratis para tu PC con Windows: botones, música, Discord y volumen por cable USB.</small></a></li><li><a href="https://cesarrdr.github.io/mideck/guias/alternativa-gratis-stream-deck/"><b>Alternativas gratis a Stream Deck: comparativa para usar con tablet o móvil</b><small>Comparamos las alternativas gratis a Stream Deck para Windows: MiDeck, Macro Deck, Touch Portal y Deckboard. Cuál elegir según uses cable o Wi‑Fi.</small></a></li><li><a href="https://cesarrdr.github.io/mideck/guias/que-hacer-con-una-tablet-vieja/"><b>Qué hacer con una tablet vieja: conviértela en el panel de control de tu PC</b><small>¿Tienes una tablet Android vieja en un cajón? Conviértela gratis en un panel para tu PC: música, Discord, volumen, agenda y reloj, conectada por USB.</small></a></li><li><a href="https://cesarrdr.github.io/mideck/guias/activar-depuracion-usb-android/"><b>Cómo activar la depuración USB en Android (Samsung, Xiaomi, Lenovo y más)</b><small>Activa la depuración USB en tu tablet o móvil Android paso a paso: Samsung, Xiaomi, Lenovo, Huawei y otras marcas. Qué es, para qué sirve y si es seguro.</small></a></li></ul>
+<section class="cta"><h2>Prueba MiDeck gratis</h2><p>Convierte tu tablet Android en el panel de tu PC. Por cable USB, sin anuncios y sin instalar nada en la tablet. Para Windows 10 y 11.</p><div class="btns"><a class="btn pri" href="https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg>Descargar para Windows</a><a class="btn sec" href="https://cesarrdr.github.io/mideck/">Ver cómo es</a></div></section>
+</div></main>
+<footer><div class="in"><span>© 2026 MiDeck · <a href="https://cesarrdr.github.io/mideck/guias/">Todas las guías</a></span><span>Stream Deck, Spotify, Discord, WhatsApp y Google Calendar son marcas de sus dueños. MiDeck no está afiliado a ellos.</span></div></footer>
+<script data-goatcounter="https://cesarrdr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||!window.goatcounter||!window.goatcounter.count)return;if(a.getAttribute("href")==="https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe")window.goatcounter.count({path:"descarga-guia-es",title:"descarga",event:true});});</script>
+</body>
+</html>
