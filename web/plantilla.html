@@ -224,9 +224,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 const ENLACES = {
   descarga: "https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe",
   kofi: "https://ko-fi.com/cesarrdr",
-  soporte: "",           // enlace de afiliado: soporte para tablet
-  cable: "",             // enlace de afiliado: cable USB-C largo
-  tablet: "",            // enlace de afiliado: tablet Android economica
+  /* Amazon Afiliados (etiqueta mideck-21): busquedas en amazon.es. Mismas URLs en web/construir_guias.js */
+  soporte: "https://www.amazon.es/s?k=soporte+tablet+escritorio&tag=mideck-21",
+  cable: "https://www.amazon.es/s?k=cable+usb+c+datos+2m&tag=mideck-21",
+  tablet: "https://www.amazon.es/s?k=tablet+android+10+pulgadas&tag=mideck-21",
   goatcounter: "https://cesarrdr.goatcounter.com/count"  // contador de visitas: p. ej. https://TU_CODIGO.goatcounter.com/count
 };
 const VERSION = "2.2";   // cambiar junto con VERSION de servidor.py
@@ -284,7 +285,7 @@ es: {
   kofi:"Invítame a un café", compartir:"Compartir MiDeck", copiado:"Enlace copiado",
   eqh:"Mi equipo recomendado",
   eq:[["stand","Soporte para tablet","Para tenerla de pie junto al monitor"],["cable","Cable USB‑C largo","De datos y de 2 m, para llegar a la torre"],["tablet","Tablet Android económica","Si no tienes ninguna, con 10\" basta"]],
-  ver:"Ver precio", afi:"Algunos enlaces son de afiliado: si compras, me llevo una pequeña comisión y a ti no te cuesta más.",
+  ver:"Ver en Amazon", afi:"Enlaces de afiliado: si compras, me llevo una pequeña comisión y a ti no te cuesta más. Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
   gh2:"Guías paso a paso.", gp:"Cómo sacarle partido a tu tablet y a MiDeck.", gtodas:"Ver todas las guías", leer:"Leer guía",
   qh2:"Preguntas frecuentes",
   q:[["¿De verdad es gratis?","Sí, entero y sin anuncios. Si quieres apoyar el proyecto, puedes invitarme a un café, pero no hace falta."],
@@ -327,7 +328,7 @@ en: {
   kofi:"Buy me a coffee", compartir:"Share MiDeck", copiado:"Link copied",
   eqh:"My recommended gear",
   eq:[["stand","Tablet stand","To keep it upright next to your monitor"],["cable","Long USB‑C cable","Data cable, 2 m, to reach your tower"],["tablet","Budget Android tablet","If you don't have one, 10\" is plenty"]],
-  ver:"See price", afi:"Some links are affiliate links: if you buy, I get a small commission at no extra cost to you.",
+  ver:"See on Amazon", afi:"Affiliate links (Amazon Spain): if you buy, I get a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.",
   gh2:"Step-by-step guides.", gp:"How to get the most out of your tablet and MiDeck.", gtodas:"See all guides", leer:"Read guide",
   qh2:"FAQ",
   q:[["Is it really free?","Yes, fully and with no ads. If you want to support the project you can buy me a coffee, but there's no need."],
@@ -367,7 +368,7 @@ function pintar() {
   const claves = ["soporte", "cable", "tablet"];
   $("#equipo").innerHTML = t.eq.map(([i, h, p], k) => {
     const url = ENLACES[claves[k]];
-    return `<a class="eq" ${url ? `href="${esc(url)}" target="_blank" rel="sponsored noopener"` : `aria-disabled="true"`}><span class="ic">${ic(i)}</span><span><b>${esc(h)}</b><small>${esc(p)}</small></span><span class="ir">${url ? esc(t.ver) + " ›" : "—"}</span></a>`;
+    return `<a class="eq" ${url ? `href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener"` : `aria-disabled="true"`}><span class="ic">${ic(i)}</span><span><b>${esc(h)}</b><small>${esc(p)}</small></span><span class="ir">${url ? esc(t.ver) + " ›" : "—"}</span></a>`;
   }).join("");
   /* guias: solo se dibujan al fabricar la web (construir_web.js pasa la lista); en la web publicada ya vienen escritas */
   const G = window.__MIDECK_GUIAS;

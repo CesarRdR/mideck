@@ -8,6 +8,15 @@ const DOCS = path.join(__dirname, "..", "docs");
 const WEB = "https://cesarrdr.github.io/mideck/";
 const DESCARGA = "https://github.com/CesarRdR/mideck/releases/latest/download/MiDeck-Setup.exe";
 const GOATCOUNTER = "https://cesarrdr.goatcounter.com/count";
+// Amazon Afiliados (etiqueta mideck-21): busquedas en amazon.es. Mismas URLs que ENLACES en web/plantilla.html
+const AMAZON = {
+  soporte: { url: "https://www.amazon.es/s?k=soporte+tablet+escritorio&tag=mideck-21", icono: '<path d="M6 20h12M12 20v-5M7 4h10l-2 11H9z"/>',
+    es: ["Soporte para tablet", "Para tenerla de pie junto al monitor"], en: ["Tablet stand", "To keep it upright next to your monitor"] },
+  cable: { url: "https://www.amazon.es/s?k=cable+usb+c+datos+2m&tag=mideck-21", icono: '<path d="M4 20v-6a4 4 0 0 1 4-4h8a4 4 0 0 0 4-4V3M8 20h-2M20 3h-2"/>',
+    es: ["Cable USB‑C de datos (2 m)", "Que pase datos, no solo carga, y llegue a la torre"], en: ["USB‑C data cable (2 m)", "Carries data, not just power, and reaches your tower"] },
+  tablet: { url: "https://www.amazon.es/s?k=tablet+android+10+pulgadas&tag=mideck-21", icono: '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    es: ["Tablet Android económica", "Si no tienes ninguna, con 10\" basta"], en: ["Budget Android tablet", "If you don't have one, 10\" is plenty"] }
+};
 
 const L = {
   es: { carpeta: "guias/", inicio: WEB, otro: "en", nav: "Guías", todas: "Todas las guías",
@@ -15,6 +24,7 @@ const L = {
         indiceH1: "Guías", indiceDesc: "Guías para convertir tu tablet o móvil Android en el panel de control de tu PC: Stream Deck gratis, depuración USB, ideas para tablets viejas y más.",
         indiceIntro: "Todo lo que necesitas para convertir una tablet o un móvil Android en el panel de control de tu PC, explicado paso a paso.",
         ctaH: "Prueba MiDeck gratis", ctaP: "Convierte tu tablet Android en el panel de tu PC. Por cable USB, sin anuncios y sin instalar nada en la tablet. Para Windows 10 y 11.",
+        compH: "Lo que te puede hacer falta", compVer: "Ver en Amazon", compAviso: "Enlaces de afiliado: si compras, me llevo una pequeña comisión y a ti no te cuesta más. Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
         ctaBtn: "Descargar para Windows", ctaVer: "Ver cómo es", faq: "Preguntas frecuentes", mas: "Más guías", leer: "Leer guía",
         act: "Actualizado", locale: "es_ES",
         marcas: "Stream Deck, Spotify, Discord, WhatsApp y Google Calendar son marcas de sus dueños. MiDeck no está afiliado a ellos." },
@@ -23,6 +33,7 @@ const L = {
         indiceH1: "Guides", indiceDesc: "Guides to turn your Android tablet or phone into a control panel for your PC: free Stream Deck, USB debugging, ideas for old tablets and more.",
         indiceIntro: "Everything you need to turn an Android tablet or phone into your PC's control panel, explained step by step.",
         ctaH: "Try MiDeck for free", ctaP: "Turn your Android tablet into your PC's control panel. Over USB, no ads and nothing to install on the tablet. For Windows 10 and 11.",
+        compH: "What you might need", compVer: "See on Amazon", compAviso: "Affiliate links (Amazon Spain): if you buy, I get a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.",
         ctaBtn: "Download for Windows", ctaVer: "See what it looks like", faq: "FAQ", mas: "More guides", leer: "Read guide",
         act: "Updated", locale: "en_US",
         marcas: "Stream Deck, Spotify, Discord, WhatsApp and Google Calendar are trademarks of their owners. MiDeck is not affiliated with them." }
@@ -81,6 +92,14 @@ details p{color:var(--sub);margin:8px 0 0}
 .lista a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
 .lista a:hover{border-color:var(--ac)}
 .lista b{display:block;font-size:18px;line-height:1.3}.lista small{display:block;color:var(--sub);font-size:15px;margin-top:4px}
+.compras{display:grid;gap:10px;margin-top:14px}
+.prod{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;text-decoration:none!important;color:var(--ink)!important}
+.prod:hover{border-color:var(--ac)}
+.prod .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.prod .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prod b{display:block;line-height:1.3}.prod small{display:block;color:var(--sub);font-size:14.5px;line-height:1.4}
+.prod .ir{font-weight:600;font-size:14px;white-space:nowrap;color:light-dark(#16804f,#5ad59a)}
+.aviso{font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.5}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding:26px max(5vw,18px) 36px}
 footer .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 `;
@@ -89,7 +108,7 @@ const icDescarga = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v1
 
 // contador de visitas sin cookies + aviso cuando alguien pulsa "Descargar" desde una guia
 const contador = lang => `<script data-goatcounter="${GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
-<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||!window.goatcounter||!window.goatcounter.count)return;if(a.getAttribute("href")===${JSON.stringify(DESCARGA)})window.goatcounter.count({path:"descarga-guia-${lang}",title:"descarga",event:true});});</script>`;
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute("href");if(h===${JSON.stringify(DESCARGA)})window.goatcounter.count({path:"descarga-guia-${lang}",title:"descarga",event:true});else if((a.rel||"").indexOf("sponsored")>=0)window.goatcounter.count({path:"amazon-guia-${lang}",title:"amazon",event:true});});</script>`;
 
 function pagina({ lang, titulo, desc, url, alterno, migas, h1, intro, fecha, cuerpo, ld }) {
   const t = L[lang];
@@ -143,6 +162,9 @@ ${contador(lang)}
 }
 
 const cta = lang => { const t = L[lang]; return `<section class="cta"><h2>${t.ctaH}</h2><p>${t.ctaP}</p><div class="btns"><a class="btn pri" href="${DESCARGA}">${icDescarga}${t.ctaBtn}</a><a class="btn sec" href="${t.inicio}">${t.ctaVer}</a></div></section>`; };
+const compras = (lang, claves) => { if (!claves || !claves.length) return ""; const t = L[lang];
+  return `<h2>${t.compH}</h2><div class="compras">${claves.map(k => { const p = AMAZON[k]; if (!p) throw new Error("producto no existe: " + k);
+    return `<a class="prod" href="${p.url}" target="_blank" rel="sponsored nofollow noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${p.icono}</svg></span><span><b>${esc(p[lang][0])}</b><small>${esc(p[lang][1])}</small></span><span class="ir">${t.compVer} ›</span></a>`; }).join("")}</div><p class="aviso">${t.compAviso}</p>`; };
 const lista = (lang, guias) => `<ul class="lista">${guias.map(g => `<li><a href="${urlGuia(lang, g)}"><b>${esc(g[lang].titulo)}</b><small>${esc(g[lang].desc)}</small></a></li>`).join("")}</ul>`;
 
 function escribir(rel, html) {
@@ -160,7 +182,7 @@ function construirGuias() {
       const d = g[lang], url = urlGuia(lang, g);
       const faqHtml = d.faq.length ? `<h2>${t.faq}</h2>` + d.faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") : "";
       const otras = GUIAS.filter(x => x !== g);
-      const cuerpo = enlazar(d.cuerpo, lang).trim() + "\n" + cta(lang) + "\n" + faqHtml + `\n<h2>${t.mas}</h2>` + lista(lang, otras);
+      const cuerpo = enlazar(d.cuerpo, lang).trim() + "\n" + compras(lang, g.compras) + "\n" + cta(lang) + "\n" + faqHtml + `\n<h2>${t.mas}</h2>` + lista(lang, otras);
       const ld = { "@context": "https://schema.org", "@graph": [
         { "@type": "Article", headline: d.titulo, description: d.desc, inLanguage: lang, datePublished: g.fecha, dateModified: g.fecha,
           mainEntityOfPage: url, image: WEB + "compartir.jpg", author: { "@type": "Organization", name: "MiDeck", url: t.inicio },
